@@ -44,11 +44,20 @@ Use $iphone-duo-agent-skill to decide between the Virtual Front Camera and indiv
 
 Expected result: a capability tradeoff, per-view direction coordination where required, actor-boundary considerations stated only as supported by the talk, and camera/preview transition tests.
 
+### Validate in Device Hub
+
+```text
+Use $iphone-duo-agent-skill to validate this flow in every relevant iPhone Duo configuration. Discover and use the simulator or Device Hub controls available to the agent, capture reproducible evidence, and leave the most diagnostic final state inspectable. Do not substitute resizing for an unavailable fold transition.
+```
+
+Expected result: an exact capability inventory, deterministic reproduction steps, named matrix rows, screenshots for stable checkpoints, recordings for exercised transitions, and explicit manual or not-run status for unavailable pose controls.
+
 ## Evidence labels in skill output
 
 - **Established platform guidance** — ordinary adaptive Apple-platform practice; not represented as new Duo API behavior.
 - **Tech Talk evidence** — behavior or API name stated or shown in one of the six source transcripts.
 - **Documentation pending** — iOS 27.1 declaration or behavior still requiring verification against Apple Developer Documentation.
+- **Capability pending** — an announced Device Hub operation whose agent-facing control surface has not been verified in the released toolchain.
 - **Verified API documentation** — reserved for future entries that include the exact Apple documentation URL and verification metadata.
 
 ## Expected limits

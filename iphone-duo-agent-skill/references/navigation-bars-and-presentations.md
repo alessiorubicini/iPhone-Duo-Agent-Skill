@@ -2,7 +2,7 @@
 
 Use system-owned navigation and presentation containers so controls can move between horizontal and vertical arrangements, avoid the fold, and enter overflow without a second navigation model.
 
-New iOS 27.1 names below are transcript-derived and **Documentation pending**. See `api-status.md`.
+Some iOS 27.1 names below (like `defaultTabBarPlacement`) are still **Documentation pending**, while most are now **Verified API documentation**. See `api-status.md`.
 
 ## Adoption order
 

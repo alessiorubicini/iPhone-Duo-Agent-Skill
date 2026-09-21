@@ -2,7 +2,7 @@
 
 Use view- and scene-local state. iPhone Duo can resize one scene, run two apps side by side, support multiple instances of an app's UI, or pair a main scene with supplementary content on another display. [TT-111461, TT-111464]
 
-All new iOS 27.1 names below are transcript-derived and **Documentation pending**. See `api-status.md`.
+Most iOS 27.1 names below are now **Verified API documentation**. See `api-status.md`.
 
 ## Separate the inputs
 

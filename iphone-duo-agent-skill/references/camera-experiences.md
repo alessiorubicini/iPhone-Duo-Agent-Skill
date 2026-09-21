@@ -2,7 +2,7 @@
 
 Use this reference for capture apps that must choose among Duo's front cameras, respond to display-relative camera direction, compose previews, or show supplementary UI on both displays.
 
-All new iOS 27.1 names below are transcript-derived and **Documentation pending**. See `api-status.md` before producing code.
+Most iOS 27.1 names below are now **Verified API documentation**. See `api-status.md`.
 
 ## Choose the camera strategy
 

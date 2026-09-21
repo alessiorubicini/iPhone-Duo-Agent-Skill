@@ -2,7 +2,7 @@
 
 Use this reference after the app is already freely resizable. It selects the smallest intervention that keeps important content visible and reachable around folds, cameras, and system-managed regions.
 
-All iOS 27.1 symbols in this file are transcript-derived and **Documentation pending**. Consult `api-status.md` before generating code.
+Most iOS 27.1 symbols in this file are now **Verified API documentation** in the beta SDK. Consult `api-status.md` for the current status of specific APIs.
 
 ## Choose the mechanism
 

@@ -22,7 +22,8 @@ Task references link to the inventory but retain the implementation decision: wh
 4. Update the matching row in `api-status.md` from `Documentation pending` to `Verified API documentation` and record the verification date.
 5. Add only decision-relevant detail to the owning task reference. Avoid copying full Apple documentation.
 6. Validate examples against the released SDK. Label compilation evidence separately from Device Hub/runtime behavior.
-7. Update the source map and coverage file only if the new evidence adds or changes a supported claim.
+7. Inspect the released Xcode agent-tool schemas, XCTest surface, Device Hub documentation, and supported command-line interfaces for agent-accessible open, close, rotate, and fold controls. Replace the temporary capability-discovery rule in `testing-and-validation.md` with verified operations only where Apple exposes them.
+8. Update the source map and coverage file only if the new evidence adds or changes a supported claim.
 
 ## Conflict handling
 

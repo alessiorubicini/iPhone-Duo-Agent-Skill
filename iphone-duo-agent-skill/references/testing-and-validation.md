@@ -15,6 +15,29 @@ Report each level independently:
 
 Never summarize a build as “tested on iPhone Duo.” State exactly which levels were completed.
 
+## Agent-accessible Device Hub validation
+
+Before runtime validation, inspect the capabilities available to the current agent. Use provided Apple simulator or Device Hub capabilities that can build and launch the app, interact with its UI, change device configuration, capture state, or exercise transitions. Do not require a particular tool name or assume that a visible Device Hub control is agent-callable.
+
+Distinguish three capability classes:
+
+1. **App interaction:** tap, swipe, type, press controls, and inspect the visible UI or accessibility hierarchy.
+2. **Device configuration:** orientation, appearance, text size, locale, keyboard, multitasking, or other supported environment changes.
+3. **Duo pose transition:** open, close, fold, or select another supported Duo pose.
+
+Use each relevant class when the environment exposes it. Capture the resulting state after every configuration change and capture motion when correctness depends on the transition itself.
+
+Until Xcode 27.1 and its agent-facing capabilities are available for verification, Duo pose automation is **Capability pending**. Apple shows Device Hub controls for opening, closing, rotating, and folding iPhone Duo, but that does not establish an agent command or its parameters. Do not invent one, synthesize hinge values, or treat ordinary resizing, orientation changes, or screen-geometry mutation as proof of a fold transition. [TT-111461]
+
+If a required pose control is not agent-accessible:
+
+- request the exact manual Device Hub action needed;
+- continue observation and capture after the user performs it;
+- mark the transition **manually initiated** rather than agent-driven;
+- if manual manipulation is unavailable, leave the case **not run** and bound the remaining risk.
+
+When practical, leave Device Hub at the most diagnostic final checkpoint so the developer can inspect the same state. A retained screen supplements artifacts; it does not replace them.
+
 ## Minimum configuration matrix
 
 Select rows relevant to the feature. “Not applicable” requires a reason.
@@ -103,6 +126,30 @@ For camera features, record the selected strategy and verify:
 
 The simulator may not validate every physical camera capability. State any hardware-only gap explicitly.
 
+## Reproducible validation artifacts
+
+For every runtime claim, retain enough information for another developer or agent to reach and inspect the same state. Prefer deterministic local fixtures and non-sensitive data.
+
+Record:
+
+- source revision and build identity;
+- Xcode, SDK, runtime, and run destination;
+- fixture, launch arguments, account/data assumptions, and initial app state;
+- exact matrix row, pose, orientation, multitasking position, and relevant accessibility settings;
+- ordered actions from launch to the checkpoint;
+- who initiated each device transition: agent, user, or test automation;
+- assertion result and observed defect, if any;
+- artifact paths and any capture limitation.
+
+Use the evidence appropriate to the claim:
+
+- screenshots for stable configuration checkpoints;
+- video for opening, closing, folding, rotating, resizing, display movement, or other continuous behavior;
+- UI/accessibility hierarchy snapshots for element identity, state, traversal, or focus claims;
+- bounded logs for state, scene, camera, or reconfiguration behavior that pixels cannot establish.
+
+Do not require every artifact type for every case. Do require an inspectable artifact for a claim marked **observed** when the environment provides capture capability. A screenshot proves only its captured frame; it does not prove the preceding transition or make an undocumented pose reproducible.
+
 ## API verification gate
 
 Before calling transcript-only iOS 27.1 code production-ready:
@@ -121,10 +168,14 @@ Until those steps are possible, label the code **Documentation pending** even if
 ```text
 Static review: passed/failed — scope
 Build: passed/failed/not run — SDK, destination, command
-Runtime configurations: observed/not run — exact matrix rows
-Transitions: observed/not run — exact transitions
+Runtime capabilities: available/unavailable — interaction, configuration, Duo pose, capture
+Runtime configurations: observed/not run — exact matrix rows and reproduction record
+Transitions: observed/manually initiated/not run — exact transitions
 Accessibility: observed/not run — settings and rows
 Camera: observed/not run/not applicable — simulator/device limits
+Artifacts: paths/unavailable — screenshots, video, hierarchy, logs
+Final inspection state: retained/unavailable — exact checkpoint
+Device Hub automation: verified/capability pending — source or observed tool surface
 API documentation: verified/pending — symbols and sources
 Remaining risk: bounded list
 ```

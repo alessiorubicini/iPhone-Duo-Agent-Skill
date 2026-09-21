@@ -18,7 +18,7 @@ description: Design, implement, audit, and validate iPhone Duo behavior in nativ
    - scene accessories for intentional multi-display supplementary UI;
    - camera direction coordination when individual physical-camera capability is required.
 6. Preserve content, controls, hierarchy, and task state across poses. Change presentation, not capability.
-7. Validate against the relevant Device Hub matrix. Report build/static checks separately from runtime, camera, accessibility, and transition checks.
+7. Validate against the relevant Device Hub matrix. Discover and use agent-accessible simulator or Device Hub controls when provided, retain reproducible evidence, and report build/static checks separately from runtime, camera, accessibility, and transition checks.
 
 ## Evidence boundary
 
@@ -58,4 +58,4 @@ Read only the references needed for the task:
 
 ## Output contract
 
-For design or implementation work, state the adaptive baseline, any justified Duo specialization, and required validation. For audits, prioritize violations of the hard rules and cite the owning reference. Never claim runtime or API-documentation verification that was not performed.
+For design or implementation work, state the adaptive baseline, any justified Duo specialization, and required validation. For audits, prioritize violations of the hard rules and cite the owning reference. For performed runtime validation, identify the exact configuration and provide reproducible artifacts or state why capture was unavailable. Never claim runtime or API-documentation verification that was not performed.
