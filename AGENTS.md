@@ -4,14 +4,14 @@ This file is the contribution contract for `iphone-duo-agent-skill`.
 
 ## Purpose
 
-The skill gives coding agents operational knowledge for designing, auditing, implementing, and validating native iPhone Duo apps. It turns Apple's six iPhone Duo Tech Talks into task-oriented guidance while keeping undocumented iOS 27.1 API details quarantined for later verification.
+The skill gives coding agents operational knowledge for designing, auditing, implementing, and validating native iPhone Duo apps. It turns Apple's six iPhone Duo Tech Talks into task-oriented guidance and keeps later SDK and documentation facts traceable in the API inventory.
 
 ## Source hierarchy
 
 Use evidence in this order:
 
 1. `sources/` — primary repository evidence: official Apple Tech Talk transcripts and extracted code.
-2. Published Apple Developer Documentation for iOS 27.1 — add only after it is publicly accessible and record it in `iphone-duo-agent-skill/references/api-status.md`.
+2. Published Apple Developer Documentation, release notes, and released SDK interfaces (baseline iOS 27.3; Duo floor iOS 27.1) — record them in `iphone-duo-agent-skill/references/api-status.md`. These outrank transcripts for declarations and availability.
 3. Established Apple-platform adaptive-layout practice — label it as general guidance, never as Duo-specific API behavior.
 
 Never turn a talk's conceptual description into an API signature. Code tasks may reuse a transcript snippet, but must identify it as transcript-derived and require SDK verification until the corresponding API is documented.
@@ -27,7 +27,7 @@ Never turn a talk's conceptual description into an API signature. Code tasks may
 - Camera discovery, camera direction, preview composition, rotation, and dual-display capture experiences
 - Continuity of state and capability across pose/display transitions
 - Accessibility and pose-aware validation
-- Transcript-backed iOS 27.1 Duo API inventory and documentation gaps
+- Duo API inventory, availability, tooling limits, and verification gaps
 
 ### Not covered
 
@@ -45,9 +45,9 @@ Never turn a talk's conceptual description into an API signature. Code tasks may
 5. Use arrangements and reserved regions for layout; use hinge observation for interactions/effects, not as a replacement layout engine.
 6. Keep scrollable continuous content continuous; do not displace it merely because a division region becomes active.
 7. Use system navigation, bars, presentations, and overflow before custom equivalents so fold avoidance and axis adaptation remain system-managed.
-8. Never invent iOS 27.1 signatures or behavior. Mark all transcript-only APIs `Documentation pending` until verified against published Apple API documentation.
+8. Never invent signatures or behavior. Mark unverified APIs `Documentation pending`, and state availability for symbols newer than iOS 27.1.
 9. Separate static review/build evidence from Device Hub, runtime, accessibility, camera, and transition verification.
-10. Every Duo-specific factual claim in a reference must cite at least one talk ID defined in `references/source-map.md`.
+10. Every Duo-specific factual claim in a reference must cite a talk ID or release-note ID defined in `references/source-map.md`, a canonical Apple documentation link, or a named SDK header (directly or through its `api-status.md` row).
 
 ## Prohibited patterns
 
@@ -77,7 +77,7 @@ let width = view.bounds.width - view.safeAreaInsets.left * 2
 - `sources/` — immutable primary evidence except when correcting extraction against Apple originals
 - `.agents/skills/update-iphone-duo-apis/` — maintenance workflow for future Apple documentation
 - `SOURCE_COVERAGE.md` — talk-to-reference coverage audit
-- `API_REFERENCE_ROADMAP.md` — future iOS 27.1 documentation integration contract
+- `API_REFERENCE_ROADMAP.md` — SDK and documentation maintenance roadmap
 
 ## Writing and code conventions
 
@@ -93,9 +93,9 @@ let width = view.bounds.width - view.safeAreaInsets.left * 2
 1. Select the developer task, not the originating talk, as the file boundary.
 2. Add the file to `references/_index.md` and the router in `SKILL.md`.
 3. Add talk IDs beside Duo-specific claims and update `SOURCE_COVERAGE.md`.
-4. Add new iOS 27.1 symbols or documentation status changes to `references/api-status.md`.
+4. Add new symbols or documentation status changes to `references/api-status.md`.
 5. Run the checks documented in `CONTRIBUTING.md`.
 
 ## Maintenance
 
-When Apple publishes iOS 27.1 API documentation, use `.agents/skills/update-iphone-duo-apis/SKILL.md`. Documentation must strengthen the existing task-oriented references; it must not replace them with an API catalog or require structural redesign.
+When Apple ships a new SDK, documentation, or release notes, use `.agents/skills/update-iphone-duo-apis/SKILL.md`. Documentation must strengthen the existing task-oriented references; it must not replace them with an API catalog or require structural redesign.

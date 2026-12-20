@@ -27,10 +27,12 @@ This matrix verifies that every checked-in Apple iPhone Duo Tech Talk contribute
 | Duo-specific APIs | `api-status.md`, with detailed use in owning task references |
 | Camera | `camera-experiences.md` |
 
+Post-talk SDK and tooling facts (pose UI testing, previews, toolbar containers, margins, availability) come from release notes and Apple documentation, listed in `source-map.md` and `api-status.md`.
+
 ## Audit status
 
 - Six of six talks represented
 - References organized by developer task, not talk sequence
-- Every new iOS 27.1 symbol isolated in `api-status.md`
+- Every Duo-related symbol inventoried in `api-status.md`
 - No future API declaration file pre-populated with inferred content
 - API documentation integration supported by additive evidence/status fields and stable task-oriented references

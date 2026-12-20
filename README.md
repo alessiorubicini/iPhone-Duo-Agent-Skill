@@ -5,11 +5,11 @@
 
 Operational guidance for AI coding agents that design, audit, implement, and validate native SwiftUI and UIKit apps for iPhone Duo.
 
-The skill is organized around developer decisions rather than video summaries: adaptive layout, displays and configurations, safe and reserved regions, arrangements, navigation and bars, scenes and hinge input, continuity, camera behavior, accessibility, and testing. Its current Duo-specific evidence comes from all six official Apple iPhone Duo Tech Talks checked into [`sources/`](sources/) and the official iOS 27.1 beta Apple Developer Documentation.
+The skill is organized around developer decisions rather than video summaries: adaptive layout, displays and configurations, safe and reserved regions, arrangements, navigation and bars, scenes and hinge input, continuity, camera behavior, accessibility, and testing. Its current Duo-specific evidence comes from all six official Apple iPhone Duo Tech Talks checked into [`sources/`](sources/) plus Apple documentation, release notes, and SDK interfaces through iOS 27.3 (Duo APIs start at iOS 27.1).
 
 ## Evidence boundary
 
-The skill incorporates iOS 27.1 beta API documentation alongside the original Tech Talk guidance:
+The skill combines the original Tech Talk guidance with later Apple evidence. Current compile checks used Xcode 27.3 (27C47); see the inventory for details.
 
 - Authoritative API declarations, framework ownership, and semantics are derived from official Apple Developer Documentation.
 - Verified APIs are tracked as `Verified API documentation` in the [API status inventory](iphone-duo-agent-skill/references/api-status.md).
@@ -56,6 +56,7 @@ See [USAGE](USAGE.md) for realistic task prompts and expected output boundaries.
 - Adapt navigation, toolbars, tab bars, presentations, custom items, and overflow to vertical-bar contexts
 - Reason about scene-local displays, multiple windows, hinge-driven interactions, and scene accessories
 - Plan camera selection and transitions using the Virtual Front Camera or individually selected cameras
+- Automate hinge poses in UI tests and render Duo preview variants
 - Preserve state, capability, hierarchy, and accessibility across outer/inner display and pose changes
 - Produce a reproducible Device Hub validation record with inspectable artifacts without overstating unperformed runtime checks
 
@@ -69,7 +70,7 @@ See [USAGE](USAGE.md) for realistic task prompts and expected output boundaries.
 | [Leverage multiple displays and scenes on iPhone Duo](https://developer.apple.com/videos/play/tech-talks/111464/) | Hinge observation, multitasking, multiple scenes, scene accessories |
 | [Build a great camera experience for iPhone Duo](https://developer.apple.com/videos/play/tech-talks/111465/) | Virtual/physical front cameras, direction, preview, rotation, dual-display capture |
 | [Design for iPhone Duo](https://developer.apple.com/videos/play/tech-talks/111466/) | Design principles, pose adaptation, reachability, continuity, fold avoidance |
-| [Preparing your app for iPhone Duo](https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo) | Official iOS 27.1 beta Apple Developer Documentation overview |
+| [Preparing your app for iPhone Duo](https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo) | Official Apple Developer Documentation overview |
 
 Detailed coverage is audited in [SOURCE_COVERAGE](SOURCE_COVERAGE.md).
 
@@ -96,7 +97,7 @@ iphone-duo-agent-skill/
     glossary.md
 sources/                           primary Tech Talk transcripts and extracted code
 .agents/skills/update-iphone-duo-apis/
-                                     future API documentation refresh workflow
+                                     SDK and documentation refresh workflow
 ```
 
 ## Contributing

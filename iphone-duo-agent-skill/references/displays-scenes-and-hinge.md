@@ -2,7 +2,7 @@
 
 Use view- and scene-local state. iPhone Duo can resize one scene, run two apps side by side, support multiple instances of an app's UI, or pair a main scene with supplementary content on another display. [TT-111461, TT-111464]
 
-Most iOS 27.1 names below are now **Verified API documentation**. See `api-status.md`.
+Hinge and accessory APIs require iOS 27.1. See `api-status.md`.
 
 ## Separate the inputs
 
@@ -39,7 +39,7 @@ Operational rules:
 3. Handle scene activation request errors; never assume a request succeeds because multiwindow support exists.
 4. Store navigation/draft state at the correct scene or document scope so one instance does not overwrite another.
 
-The talk names `UIWindowSceneActivationAction` as automatically hiding when new windows are unavailable, but shows no declaration. Do not fabricate construction or error-handling syntax. [TT-111464]
+`UIWindowScene.ActivationAction` hides itself when new windows are unavailable. [TT-111464] It predates Duo (iOS 15); use its documented initializer.
 
 ## Hinge observation
 
@@ -83,9 +83,19 @@ struct InstrumentView: View {
 }
 ```
 
-This preserves two critical rules from the talk: hinge can be absent on a device without one, and the effect resets when the relevant hinge state ends. The transcript does not define the context types, delivery guarantees, or angle mapping. [TT-111464]
+This preserves two critical rules from the talk: hinge can be absent on a device without one, and the effect resets when the relevant hinge state ends. `context.hinge` is an optional `DeviceHinge`. Delivery guarantees and angle mapping are not defined. [TT-111464]
 
-For UIKit, the talk names `UIHingeInteraction` but provides no usage. Do not invent a delegate, closure, initializer, or callback signature.
+UIKit (iOS 27.1; API shape compiled, effect functions are placeholders):
+
+```swift
+view.addInteraction(UIHingeInteraction { _, update in
+    guard let hinge = update.hinge, hinge.status == .partiallyOpen else {
+        resetEffect()
+        return
+    }
+    applyEffect(angle: hinge.angle)
+})
+```
 
 ## Scene accessories
 
@@ -127,6 +137,8 @@ Operational implications:
 - Share only the domain state needed by both representations. Keep scene-local layout/focus separate.
 
 The talk does not establish the complete accessory type hierarchy, concurrency model, callback delivery, or UIKit equivalent.
+
+Xcode 27.2 fixed a Duo simulator bug where an app using `CameraCaptureAccessory` could use both displays without an active capture session. Do not treat behavior seen on older simulators as evidence that no session is needed. [RN-XC272]
 
 ## Continuity architecture
 

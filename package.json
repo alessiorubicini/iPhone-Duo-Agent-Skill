@@ -16,7 +16,7 @@
   ],
   "requirements": {
     "platform": "Apple platforms",
-    "sdk": "iOS 27.1 for Duo-specific APIs",
+    "sdk": "iOS 27.1+ for Duo-specific APIs; verified through iOS 27.3",
     "language": "Swift"
   },
   "repository": {

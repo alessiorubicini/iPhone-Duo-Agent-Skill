@@ -10,8 +10,8 @@ Select references by developer task. `SKILL.md` carries the shared invariants; t
 | [`displays-scenes-and-hinge.md`](displays-scenes-and-hinge.md) | Reasoning about outer/inner displays, Split View, multiple scenes, scene activation, hinge effects, or scene accessories |
 | [`camera-experiences.md`](camera-experiences.md) | Selecting front cameras; handling display-relative direction, session changes, preview composition, or rotation |
 | [`continuity-and-accessibility.md`](continuity-and-accessibility.md) | Preserving state/capability/hierarchy and validating reachability, semantics, transparency, and assistive use |
-| [`testing-and-validation.md`](testing-and-validation.md) | Building a Device Hub test matrix or reporting compile, runtime, transition, camera, and accessibility evidence |
-| [`api-status.md`](api-status.md) | Writing or reviewing any Duo-specific iOS 27.1 code; checking what Apple showed versus what remains undocumented |
+| [`testing-and-validation.md`](testing-and-validation.md) | Automating hinge poses, rendering Duo previews, building a test matrix, or reporting compile, runtime, transition, camera, and accessibility evidence |
+| [`api-status.md`](api-status.md) | Writing or reviewing any Duo-specific code; checking availability and what remains unverified |
 | [`source-map.md`](source-map.md) | Resolving TT IDs, source paths, official URLs, or claim traceability |
 | [`glossary.md`](glossary.md) | Normalizing Duo terms and avoiding ambiguous display/pose language |
 

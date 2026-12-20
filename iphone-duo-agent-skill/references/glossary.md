@@ -44,7 +44,7 @@ The physical way the device is open, closed, rotated, partially folded, held, or
 
 ## Reserved region
 
-A region representing hardware or system UI that custom layout may need to account for. The talks describe division and occlusion kinds. Exact iOS 27.1 declarations remain documentation pending. [TT-111461, TT-111463]
+A region representing hardware or system UI that custom layout may need to account for. The talks describe division and occlusion kinds. Declarations are tracked in `api-status.md`. [TT-111461, TT-111463]
 
 ## Scene accessory
 
@@ -56,4 +56,4 @@ The system-managed side arrangement of navigation, toolbar, and tab controls in 
 
 ## Virtual Front Camera
 
-The `AVCaptureDevice` described by Apple as automatically selecting the relevant inner or outer front camera. It exposes capabilities common to both physical cameras. Exact discovery constants and API documentation remain pending. [TT-111465]
+The `AVCaptureDevice` described by Apple as automatically selecting the relevant inner or outer front camera. It exposes capabilities common to both physical cameras. The exact discovery constant remains unverified. [TT-111465]

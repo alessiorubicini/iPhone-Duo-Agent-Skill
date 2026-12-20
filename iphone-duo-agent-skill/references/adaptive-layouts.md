@@ -105,6 +105,31 @@ Do not apply `ignoresSafeArea()` to a container that also owns interactive conte
 - **Display centered:** acceptable for immersive, highly visual, non-scrolling content only after proving controls cannot obscure interaction.
 - **Mixed:** full-width background/header plus inset foreground. Every interactive element belongs to the inset layer. [TT-111466]
 
+### UIKit default margins
+
+On iOS 27.1 and later, a plain `UIView` has **zero** default layout margins. A view controller's root view still receives `systemMinimumLayoutMargins`, which vary by presentation context. A subview that should inherit them must opt in: [RN-IOS272]
+
+```swift
+container.preservesSuperviewLayoutMargins = true
+```
+
+Audit content pinned to `layoutMarginsGuide` in nested custom views; it may now sit flush with the edge. Set explicit margins when the spacing is the view's own design.
+
+### Bar-shaped UIKit regions
+
+For custom edge chrome that must line up with system bars, use `view.layoutGuide(for: .bar(onEdge:))` (iOS 27.2, system extent) or `.bar(onEdge:extent:)` (iOS 27.1). Prefer real system bars when possible. See `api-status.md`.
+
+## Two-axis scrolling
+
+The wider inner display can expose canvases or tables that pan both ways. On iOS 27.3+, choose gesture locking by content: `.disabled` for maps and canvases, `.directional` for spreadsheet-like grids, otherwise leave `.automatic`.
+
+```swift
+ScrollView([.horizontal, .vertical]) { FloorPlan() }
+    .scrollGestureAxisLock(.disabled) // iOS 27.3+
+```
+
+The lock applies to two-axis scroll views in the hierarchy. Single-axis scroll views pass it to their children; a two-axis scroll view does not pass it to nested ones. ([Apple](https://developer.apple.com/documentation/swiftui/view/scrollgestureaxislock(_:)))
+
 ## Screen-shape treatment
 
 The talks recommend iOS 26 concentricity APIs for shapes that should follow screen corners: `ConcentricRectangle` in SwiftUI and `UICornerConfiguration` in UIKit. Apple states they are updated for Duo screen shapes. [TT-111461]
@@ -118,17 +143,17 @@ ConcentricRectangle()
     .ignoresSafeArea()
 ```
 
-Use this as design guidance, not evidence for undocumented iOS 27.1 declarations. Do not hard-code corner radii from screenshots or presumed hardware metrics.
+Do not hard-code corner radii from screenshots or presumed hardware metrics.
 
 ## SDK opt-in boundary
 
 Apple describes progressively different presentation depending on SDK adoption: existing apps run; iOS 27 work for iPhone resizing improves inner-display use; rebuilding with iOS 27.1 opts into edge-to-edge screen use and new bar behavior. [TT-111461, TT-111462]
 
-Do not convert this statement into guessed availability checks. Confirm the actual deployment/build behavior using the released Xcode 27.1 SDK and current Apple documentation.
+Do not convert this statement into guessed availability checks; symbol availability is listed in `api-status.md`.
 
 `UIRequiresFullScreen` is not an escape from resizability. Apple says Duo continues to honor the key, but the app still resizes when the device opens or closes and may be scaled on the inner display, including in Split View. Remove layout assumptions even when the product retains full-screen requirements. [TT-111461]
 
-The Xcode 27.1 App Resizability skill is Apple's suggested automated audit entry point for SwiftUI and UIKit. Treat its results as static findings to review, not proof of runtime correctness. The talk's migration example replaces global screen scale with the current trait environment: [TT-111461]
+The App Resizability skill (introduced with Xcode 27.1) is Apple's suggested automated audit entry point for SwiftUI and UIKit. Treat its results as static findings to review, not proof of runtime correctness. The talk's migration example replaces global screen scale with the current trait environment: [TT-111461]
 
 ```swift
 func updateThumbnail(from image: UIImage) {

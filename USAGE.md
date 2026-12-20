@@ -18,7 +18,7 @@ Expected result: prioritized findings tied to code locations, the relevant refer
 Use $iphone-duo-agent-skill to design a media player that preserves one hierarchy on the outer and inner displays, supports a tabletop pose, and never hides transport controls in the fold. Choose standard containers before custom Duo logic.
 ```
 
-Expected result: a layout decision based on size classes and content relationships, plus a pose/configuration validation matrix. Any iOS 27.1 API spelling remains marked as transcript-derived until documented.
+Expected result: a layout decision based on size classes and content relationships, plus a pose/configuration validation matrix. APIs newer than the deployment target are gated, and unverified ones stay marked.
 
 ### Implement a custom layout
 
@@ -26,7 +26,7 @@ Expected result: a layout decision based on size classes and content relationshi
 Use $iphone-duo-agent-skill to replace this hand-built split/overlay layout with the most appropriate arrangement. Keep scrolling content out of the arrangement container and preserve every action in all configurations.
 ```
 
-Expected result: a split-versus-overlay rationale, the smallest code change, and a documentation caveat for transcript-only APIs.
+Expected result: a split-versus-overlay rationale, the smallest code change, and availability notes for the APIs used.
 
 ### Review navigation and bars
 
@@ -50,16 +50,15 @@ Expected result: a capability tradeoff, per-view direction coordination where re
 Use $iphone-duo-agent-skill to validate this flow in every relevant iPhone Duo configuration. Discover and use the simulator or Device Hub controls available to the agent, capture reproducible evidence, and leave the most diagnostic final state inspectable. Do not substitute resizing for an unavailable fold transition.
 ```
 
-Expected result: an exact capability inventory, deterministic reproduction steps, named matrix rows, screenshots for stable checkpoints, recordings for exercised transitions, and explicit manual or not-run status for unavailable pose controls.
+Expected result: an exact capability inventory, deterministic reproduction steps, named matrix rows, screenshots for stable checkpoints, recordings for exercised transitions, `XCUIHinge` UI tests for pose transitions on Xcode 27.3+, and explicit manual or not-run status for anything else.
 
 ## Evidence labels in skill output
 
 - **Established platform guidance** — ordinary adaptive Apple-platform practice; not represented as new Duo API behavior.
 - **Tech Talk evidence** — behavior or API name stated or shown in one of the six source transcripts.
-- **Documentation pending** — iOS 27.1 declaration or behavior still requiring verification against Apple Developer Documentation.
-- **Capability pending** — an announced Device Hub operation whose agent-facing control surface has not been verified in the released toolchain.
-- **Verified API documentation** — reserved for future entries that include the exact Apple documentation URL and verification metadata.
+- **Documentation pending** — a declaration or behavior not yet verified.
+- **Verified API documentation / SDK interface** — confirmed, with source and verification metadata.
 
 ## Expected limits
 
-The current skill can select architectures, preserve Apple-shown patterns, identify unsupported assumptions, and define tests. It must not fill gaps in the unpublished iOS 27.1 API reference. When exact compilation-ready syntax depends on those gaps, the correct output is a bounded implementation sketch plus the named verification requirement.
+The current skill can select architectures, preserve Apple-shown patterns, identify unsupported assumptions, and define tests. It must not fill verification gaps by guessing. When exact syntax or behavior depends on one, the correct output is a bounded implementation sketch plus the named verification requirement.

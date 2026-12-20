@@ -2,7 +2,7 @@
 
 Use this reference after the app is already freely resizable. It selects the smallest intervention that keeps important content visible and reachable around folds, cameras, and system-managed regions.
 
-Most iOS 27.1 symbols in this file are now **Verified API documentation** in the beta SDK. Consult `api-status.md` for the current status of specific APIs.
+These symbols require iOS 27.1. See `api-status.md` for evidence and availability.
 
 ## Choose the mechanism
 
@@ -74,7 +74,7 @@ let regions = view.reservedRegions(kind: .division)
 let frames = regions.map(\.frame)
 ```
 
-The transcripts do not establish complete signatures, coordinate-space rules, type declarations, update delivery, or option combinations. Keep that missing detail explicit.
+These spellings compile (`api-status.md`). Coordinate-space rules, update delivery, and option combinations are not established here; check the linked Apple pages before depending on them.
 
 ## Arrangement model
 
@@ -143,9 +143,9 @@ myModel.minimization = (primaryState?.zIndex ?? 0) > 0
     : .expanded
 ```
 
-These examples do not establish the declarations or full state lifecycle.
+These examples do not establish the full state lifecycle.
 
-Apple states that when the split cannot use its configured axis and that axis conflicts with the primary aspect axis, the arrangement can choose a single view; the shown example retains the primary player in a tall layout. Do not generalize this into a complete fallback contract until documentation is published. [TT-111463]
+Apple states that when the split cannot use its configured axis and that axis conflicts with the primary aspect axis, the arrangement can choose a single view; the shown example retains the primary player in a tall layout. Do not generalize this into a complete fallback contract. [TT-111463]
 
 Overlay views can inspect the transcript-shown environment value to adapt their internal representation:
 
@@ -179,7 +179,17 @@ myModel.minimization = (primaryState?.zIndex ?? 0) > 0
     : .expanded
 ```
 
-These snippets are not a substitute for the unpublished UIKit declarations.
+A custom SwiftUI style lays out the configuration's two views inside `makeBody` (compiled; see `api-status.md` for the 27.3 conformance change):
+
+```swift
+struct StackedStyle: ArrangementViewStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        VStack { configuration.primary; configuration.secondary }
+    }
+}
+```
+
+A custom style replaces the system placement; prefer `.split` or `.overlay` unless neither expresses the relationship.
 
 ## Containment rules
 

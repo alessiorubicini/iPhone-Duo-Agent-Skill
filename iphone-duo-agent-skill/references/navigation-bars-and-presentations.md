@@ -2,11 +2,11 @@
 
 Use system-owned navigation and presentation containers so controls can move between horizontal and vertical arrangements, avoid the fold, and enter overflow without a second navigation model.
 
-Some iOS 27.1 names below (like `defaultTabBarPlacement`) are still **Documentation pending**, while most are now **Verified API documentation**. See `api-status.md`.
+Availability varies from iOS 26.4 to 27.3 across the APIs below. See `api-status.md`.
 
 ## Adoption order
 
-1. Build with the iOS 27.1 SDK to opt into the new bar behavior described by Apple; verify actual availability in the released SDK. [TT-111461, TT-111462]
+1. Build with the iOS 27.1 SDK or later to opt into the new bar behavior described by Apple. [TT-111461, TT-111462]
 2. Put SwiftUI toolbar content in `NavigationStack`/`NavigationSplitView`, or use UIKit `UINavigationController`/`UITabBarController`.
 3. Preserve semantic placements, groups, image, title, and badge; let the system select representation and axis.
 4. Audit custom views for fixed-width vertical-bar compatibility.
@@ -45,20 +45,44 @@ Do not manually choose the bar axis from an assumed pose. Supply adaptable item 
 - The hardware-aligned bar remains on the same physical side in right-to-left languages; content adapts around it. Do not mirror the bar manually. [TT-111462]
 - Sheets, alerts, menus, toolbar buttons, and other system components receive fold avoidance. Prefer them over custom equivalents. [TT-111466]
 
+### Keeping a toolbar local
+
+A split view can gather toolbar content from its child stacks into one bar. When a column holds several independent stacks and each action belongs beside its own content, keep each bar local (iOS 27.3+): ([Apple](https://developer.apple.com/documentation/swiftui/view/toolbarcontainerbehavior(_:)))
+
+```swift
+NavigationStack {
+    TopView().toolbar { /* actions for TopView */ }
+}
+.toolbarContainerBehavior(.local)
+```
+
+UIKit: set `barContainerBehavior = .local` on each child `UINavigationController`. Applied to a `NavigationSplitView`, the SwiftUI modifier affects each column's stack. On 27.1–27.2 gate the call and accept automatic integration. Apple does not document how `.local` interacts with Duo's vertical bar, so verify it in every configuration.
+
+### Conditional items and title alignment
+
+- Use `ToolbarContent.hidden(_:)` (iOS 26.4+) when app state makes an action irrelevant. Never drive it from pose or display: that makes a capability pose-exclusive.
+- `toolbarTitleAlignment(_:)` (iOS 27.2+) overrides the alignment the navigation bar resolves from context and toolbar roles. Leave it automatic unless the result is wrong.
+
+```swift
+ToolbarItem { ExportButton() }
+    .hidden(!canExport)
+```
+
 ### Tab bar versus sidebar
 
 System tab containers remain available across poses. For an information-dense regular-width experience, Apple shows opting the tab presentation into a sidebar; this changes presentation without changing destinations. [TT-111461, TT-111466]
 
 ```swift
-// SwiftUI
+// SwiftUI (iOS 27.0+)
 TabView { /* destinations */ }
+    .tabViewStyle(.sidebarAdaptable)
     .defaultTabBarPlacement(.sidebar)
 
 // UIKit
 tabBarController.sidebar.preferredPlacement = .sidebar
 ```
 
-Do not infer automatic selection rules or availability from the snippets. Use the sidebar only when the information architecture benefits from it, not merely because regular width is available.
+Both set a preference for contexts that show either a tab bar or a sidebar. Use the sidebar only when the information architecture benefits from it, not merely because regular width is available.
 
 ## Order and semantic placement
 
@@ -98,7 +122,7 @@ ToolbarItem(placement: .topBarPinnedTrailing) {
 navigationItem.pinnedTrailingGroup = UIBarButtonItemGroup(...)
 ```
 
-Do not infer the full placement or group APIs from these excerpts.
+See the linked Apple pages in `api-status.md` for full placement and group APIs.
 
 ## Item representation and axis
 
@@ -147,7 +171,7 @@ switch traitCollection.verticalBarEdge {
 }
 ```
 
-The value is populated when items can participate on the vertical axis and nil/unspecified otherwise according to the talk. Exact value types remain undocumented here. [TT-111462]
+The value is populated when items can participate on the vertical axis and nil/unspecified otherwise according to the talk. [TT-111462]
 
 ### Spacing and visual treatment
 

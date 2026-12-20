@@ -2,7 +2,7 @@
 
 Use this reference for capture apps that must choose among Duo's front cameras, respond to display-relative camera direction, compose previews, or show supplementary UI on both displays.
 
-Most iOS 27.1 names below are now **Verified API documentation**. See `api-status.md`.
+Duo camera APIs require iOS 27.1. See `api-status.md`; no camera behavior has been exercised by this skill.
 
 ## Choose the camera strategy
 
@@ -106,7 +106,7 @@ class AVCapturePhotoOutput: AVCaptureOutput {
 }
 ```
 
-Apple states this compensation is enabled on all Duo front cameras. Do not disable it until the actual rotation-coordinator integration has been validated. Exact availability and interactions remain documentation pending. [TT-111465]
+Apple states this compensation is enabled on all Duo front cameras. Do not disable it until the actual rotation-coordinator integration has been validated. Interactions with rotation APIs are not established here. [TT-111465]
 
 ## Failure and transition cases
 

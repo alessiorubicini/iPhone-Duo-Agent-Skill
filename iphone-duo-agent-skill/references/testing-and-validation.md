@@ -15,28 +15,78 @@ Report each level independently:
 
 Never summarize a build as “tested on iPhone Duo.” State exactly which levels were completed.
 
+## Automated pose testing (Xcode 27.3+)
+
+`XCUIDevice.shared.hinge` is `nil` on devices without a hinge. Set `XCUIHinge.angle` in **radians**; `0` closes and `.pi` fully opens. Setting it can move the app between displays. Works from XCTest or Swift Testing UI tests. ([Apple](https://developer.apple.com/documentation/xcuiautomation/xcuidevice/hinge), [RN-XC273])
+
+```swift
+import Testing
+import XCUIAutomation
+
+@Suite(.serialized) @MainActor struct PoseTests {
+    @Test func draftSurvivesFolding() throws {
+        let app = XCUIApplication()
+        app.launch()
+        let hinge = try #require(XCUIDevice.shared.hinge, "Needs iPhone Duo")
+        let start = hinge.angle
+        defer { hinge.angle = start }
+
+        // Put the app in a known task state, then:
+        for angle in [CGFloat.pi, .pi / 2, 0, .pi] {
+            hinge.angle = angle
+            // Wait for, then assert, task state and control reachability.
+        }
+    }
+}
+```
+
+Rules:
+
+- Serialize pose tests and restore the starting angle; the device is shared state.
+- Do not assume the app reports the driver's value. In a 27.3 (27C47) simulator run, the driver read back exactly what it set, while the app saw about 87° for `.pi / 2` and 137° for `.pi * 0.75`, both partially open. Use tolerances.
+- Assert app-visible outcomes. Apple's header notes that reading the angle does not tell you which layout the app uses.
+- On physical devices, programmatically opening a closed hinge is unsupported and fails the test (`XCUIHinge.h`).
+- `XCUIHinge` controls the angle only. Set rotation with `XCUIDevice.shared.orientation`, and confirm by observation which posture (book or tabletop) results.
+- The `#require` above fails on devices without a hinge; run pose suites only on iPhone Duo destinations.
+- Behavior on runtimes older than 27.3 is unverified; one attempt on a 27.2 simulator recorded test issues that were not diagnosed.
+
+## Previews and RenderPreview MCP
+
+Previews give layout evidence only, not transition or runtime evidence.
+
+- Xcode 27.3 adds an iPhone Duo category to the canvas device picker and fixes preview rendering on Duo. [RN-XC273]
+- The `RenderPreview` MCP tool can select child and multi-select variants such as Inner Display Partially Open, and records applied overrides in snapshot metadata. [RN-XC273] It lists render destinations and accepts a chosen one since Xcode 27.2. [RN-XC272]
+- Call it once, read `supportedOverrides`, then pass only returned values in `previewVariantOverrides` and `preferredRenderDestination`. Do not guess variant names.
+- An unmatched destination falls back to an automatic one and adds to `errors`; check it before claiming a Duo render.
+
+## Known tooling limits
+
+Listed as known issues in Xcode 27.2 and not listed as resolved in 27.3 notes: [RN-XC272, RN-XC273]
+
+- **VoiceOver, Accessibility Inspector, and other accessibility tools cannot convey iPhone Duo screen content within Device Hub.** Do not report Duo accessibility as passed from Device Hub; use a physical device or mark it not run.
+- Duo screenshots and recordings might be black for a few minutes after boot. Check artifacts before citing them.
+- Modifier keys might stop working after switching between Duo displays; click the visible screen.
+
 ## Agent-accessible Device Hub validation
 
-Before runtime validation, inspect the capabilities available to the current agent. Use provided Apple simulator or Device Hub capabilities that can build and launch the app, interact with its UI, change device configuration, capture state, or exercise transitions. Do not require a particular tool name or assume that a visible Device Hub control is agent-callable.
+Inspect the capabilities available to the current agent before runtime validation. Do not require a particular tool name or assume a visible Device Hub control is agent-callable.
 
-Distinguish three capability classes:
+Capability classes:
 
-1. **App interaction:** tap, swipe, type, press controls, and inspect the visible UI or accessibility hierarchy.
-2. **Device configuration:** orientation, appearance, text size, locale, keyboard, multitasking, or other supported environment changes.
-3. **Duo pose transition:** open, close, fold, or select another supported Duo pose.
+1. **App interaction:** tap, swipe, type, and inspect UI or accessibility hierarchy.
+2. **Device configuration:** orientation, appearance, text size, locale, keyboard, multitasking.
+3. **Duo pose transition:** `XCUIHinge` from a UI test (verified), or a manual Device Hub action.
 
-Use each relevant class when the environment exposes it. Capture the resulting state after every configuration change and capture motion when correctness depends on the transition itself.
+No hinge command was found in `simctl` or `devicectl` help in Xcode 27.3 beta 2 (not rechecked on 27C47); `devicectl` offers orientation control, which is not a fold. Do not treat resizing, rotation, or screen-geometry mutation as proof of a fold transition.
 
-Until Xcode 27.1 and its agent-facing capabilities are available for verification, Duo pose automation is **Capability pending**. Apple shows Device Hub controls for opening, closing, rotating, and folding iPhone Duo, but that does not establish an agent command or its parameters. Do not invent one, synthesize hinge values, or treat ordinary resizing, orientation changes, or screen-geometry mutation as proof of a fold transition. [TT-111461]
+If a required pose or multitasking control is not agent-accessible:
 
-If a required pose control is not agent-accessible:
+- request the exact manual Device Hub action;
+- continue observation after the user performs it;
+- mark it **manually initiated**;
+- otherwise leave the case **not run** and bound the risk.
 
-- request the exact manual Device Hub action needed;
-- continue observation and capture after the user performs it;
-- mark the transition **manually initiated** rather than agent-driven;
-- if manual manipulation is unavailable, leave the case **not run** and bound the remaining risk.
-
-When practical, leave Device Hub at the most diagnostic final checkpoint so the developer can inspect the same state. A retained screen supplements artifacts; it does not replace them.
+When practical, leave the device at the most diagnostic final checkpoint.
 
 ## Minimum configuration matrix
 
@@ -152,16 +202,11 @@ Do not require every artifact type for every case. Do require an inspectable art
 
 ## API verification gate
 
-Before calling transcript-only iOS 27.1 code production-ready:
-
-- [ ] Compile against the released iOS 27.1 SDK
-- [ ] Compare every symbol with current Apple Developer Documentation
-- [ ] Confirm module imports and availability annotations
-- [ ] Confirm callback/isolation and error semantics
-- [ ] Replace transcript ellipses with app-specific code, not guessed framework code
-- [ ] Update `api-status.md` with documentation URL and verification date
-
-Until those steps are possible, label the code **Documentation pending** even if it closely follows a Tech Talk snippet.
+- [ ] Compile against the shipping SDK, with a compile phase that actually ran
+- [ ] Gate symbols newer than the deployment target
+- [ ] Compare unfamiliar symbols with `api-status.md` and current Apple documentation
+- [ ] Label anything **Documentation pending** as such
+- [ ] Record Xcode build and beta/release state in `api-status.md`
 
 ## Reporting template
 
@@ -175,7 +220,7 @@ Accessibility: observed/not run — settings and rows
 Camera: observed/not run/not applicable — simulator/device limits
 Artifacts: paths/unavailable — screenshots, video, hierarchy, logs
 Final inspection state: retained/unavailable — exact checkpoint
-Device Hub automation: verified/capability pending — source or observed tool surface
+Pose automation: XCUIHinge/manual/not run — Xcode build, runtime
 API documentation: verified/pending — symbols and sources
 Remaining risk: bounded list
 ```

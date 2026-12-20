@@ -1,6 +1,6 @@
 ---
 name: iphone-duo-agent-skill
-description: Design, implement, audit, and validate iPhone Duo behavior in native SwiftUI and UIKit apps. Use when work targets Duo adaptive layouts, folds or reserved regions, display or pose transitions, navigation, multiple scenes, hinge input, cameras, continuity, accessibility, or Device Hub testing. Do not use for general iOS development or standalone API-documentation maintenance.
+description: Design, implement, audit, and validate iPhone Duo behavior in native SwiftUI and UIKit apps. Use when work targets Duo adaptive layouts, folds or reserved regions, display or pose transitions, navigation, multiple scenes, hinge input, cameras, continuity, accessibility, pose UI testing, previews, or Device Hub testing. Do not use for general iOS development or standalone API-documentation maintenance.
 ---
 
 # iPhone Duo Agent Skill
@@ -18,14 +18,15 @@ description: Design, implement, audit, and validate iPhone Duo behavior in nativ
    - scene accessories for intentional multi-display supplementary UI;
    - camera direction coordination when individual physical-camera capability is required.
 6. Preserve content, controls, hierarchy, and task state across poses. Change presentation, not capability.
-7. Validate against the relevant Device Hub matrix. Discover and use agent-accessible simulator or Device Hub controls when provided, retain reproducible evidence, and report build/static checks separately from runtime, camera, accessibility, and transition checks.
+7. Validate against the relevant Device Hub matrix. Automate hinge changes with `XCUIHinge` (Xcode 27.3+), use other agent-accessible controls when provided, retain reproducible evidence, and report build/static checks separately from runtime, camera, accessibility, and transition checks.
 
 ## Evidence boundary
 
 - Treat `references/` as operational guidance derived from Apple's six iPhone Duo Tech Talks.
-- iOS 27.1 API documentation is not yet available. Keep transcript-only syntax marked **Documentation pending**.
+- Current baseline: iOS/Xcode 27.3, with iOS 27.1 as the floor for Duo APIs. Gate newer symbols (27.2, 27.3) using `api-status.md`.
+- Keep anything still unverified marked **Documentation pending**.
 - Never infer missing declarations, availability, module ownership, overloads, defaults, error behavior, or fallback semantics.
-- When exact code depends on undocumented detail, provide the smallest transcript-backed sketch and name the SDK or documentation check required before shipping.
+- When exact code depends on undocumented detail, provide the smallest source-backed sketch and name the SDK or documentation check required before shipping.
 
 ## Hard rules
 
@@ -51,8 +52,8 @@ Read only the references needed for the task:
 | Displays, configurations, multiple scenes, hinge input, accessories | [`displays-scenes-and-hinge.md`](references/displays-scenes-and-hinge.md) |
 | Front-camera selection, direction, preview, rotation | [`camera-experiences.md`](references/camera-experiences.md) |
 | State continuity, capability parity, reachability, accessibility | [`continuity-and-accessibility.md`](references/continuity-and-accessibility.md) |
-| Device Hub matrix and evidence reporting | [`testing-and-validation.md`](references/testing-and-validation.md) |
-| Any iOS 27.1 API spelling or behavior | [`api-status.md`](references/api-status.md) |
+| Pose UI tests, previews, Device Hub matrix, evidence reporting | [`testing-and-validation.md`](references/testing-and-validation.md) |
+| Any Duo API spelling, availability, or behavior | [`api-status.md`](references/api-status.md) |
 | Talk URLs and claim IDs | [`source-map.md`](references/source-map.md) |
 | Canonical terminology | [`glossary.md`](references/glossary.md) |
 
